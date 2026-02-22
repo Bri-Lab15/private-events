@@ -1,0 +1,24 @@
+<h1>All Events</h1>
+
+<h2>Upcoming Events</h2>
+<% @upcoming_events.each do |event| %>
+  <p>
+    <%= link_to event.title, event_path(event) %> |
+    <%= event.date.strftime("%B %d, %Y %H:%M") %> |
+    Hosted by: <%= event.creator.email %>
+    <% if user_signed_in? && !event.attendees.include?(current_user) %>
+      <%= button_to "Attend", event_attendances_path(event_id: event.id), method: :post %>
+    <% elsif user_signed_in? && event.attendees.include?(current_user) %>
+      <span>Attending</span>
+    <% end %>
+  </p>
+<% end %>
+
+<h2>Past Events</h2>
+<% @past_events.each do |event| %>
+  <p>
+    <%= link_to event.title, event_path(event) %> |
+    <%= event.date.strftime("%B %d, %Y %H:%M") %> |
+    Hosted by: <%= event.creator.email %>
+  </p>
+<% end %>
